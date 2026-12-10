@@ -19918,7 +19918,7 @@
     "filterLight": 15,
     "emitLight": 0,
     "boundingBox": "empty",
-    "material": "UNKNOWN_MATERIAL",
+    "material": "default",
     "defaultState": 9115,
     "resistance": 1
   },
@@ -19960,7 +19960,7 @@
     "filterLight": 15,
     "emitLight": 0,
     "boundingBox": "block",
-    "material": "UNKNOWN_MATERIAL",
+    "material": "plant",
     "defaultState": 9116,
     "resistance": 1
   },
