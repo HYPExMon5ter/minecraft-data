@@ -329,37 +329,7 @@
                 ],
                 "custom_name": "anonymousNbt",
                 "minimum_attack_charge": "f32",
-                "damage_type": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
-                      "name": "damageType",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "damageTypeId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "DamageTypeData"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                ],
+                "damage_type": "varint",
                 "item_name": "anonymousNbt",
                 "item_model": "string",
                 "lore": [
@@ -682,7 +652,7 @@
                     }
                   ]
                 ],
-                "damage_resistant": "string",
+                "damage_resistant": "IDSet",
                 "tool": [
                   "container",
                   [
@@ -942,7 +912,7 @@
                       "name": "bypassedBy",
                       "type": [
                         "option",
-                        "string"
+                        "IDSet"
                       ]
                     },
                     {
@@ -1339,100 +1309,37 @@
                   ]
                 ],
                 "instrument": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
+                  "registryEntryHolder",
+                  {
+                    "baseName": "instrumentId",
+                    "otherwise": {
                       "name": "data",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "instrumentId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "InstrumentData"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
+                      "type": "InstrumentData"
                     }
-                  ]
+                  }
                 ],
                 "provides_trim_material": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
-                      "name": "material",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "materialId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "ArmorTrimMaterial"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
+                  "registryEntryHolder",
+                  {
+                    "baseName": "materialId",
+                    "otherwise": {
+                      "name": "data",
+                      "type": "ArmorTrimMaterial"
                     }
-                  ]
+                  }
                 ],
                 "ominous_bottle_amplifier": "varint",
                 "jukebox_playable": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
-                      "name": "song",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "songId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "JukeboxSongData"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
+                  "registryEntryHolder",
+                  {
+                    "baseName": "songId",
+                    "otherwise": {
+                      "name": "data",
+                      "type": "JukeboxSongData"
                     }
-                  ]
+                  }
                 ],
-                "provides_banner_patterns": "string",
+                "provides_banner_patterns": "IDSet",
                 "recipes": "anonymousNbt",
                 "lodestone_tracker": [
                   "container",
@@ -1630,36 +1537,9 @@
                 "pig/sound_variant": "varint",
                 "cow/variant": "varint",
                 "cow/sound_variant": "varint",
-                "chicken/variant": [
-                  "registryEntryHolder",
-                  {
-                    "baseName": "variantId",
-                    "otherwise": {
-                      "name": "variantData",
-                      "type": "string"
-                    }
-                  }
-                ],
-                "chicken/sound_variant": [
-                  "registryEntryHolder",
-                  {
-                    "baseName": "variantId",
-                    "otherwise": {
-                      "name": "variantData",
-                      "type": "string"
-                    }
-                  }
-                ],
-                "zombie_nautilus/variant": [
-                  "registryEntryHolder",
-                  {
-                    "baseName": "variantId",
-                    "otherwise": {
-                      "name": "variantData",
-                      "type": "string"
-                    }
-                  }
-                ],
+                "chicken/variant": "varint",
+                "chicken/sound_variant": "varint",
+                "zombie_nautilus/variant": "varint",
                 "frog/variant": "varint",
                 "horse/variant": "varint",
                 "painting/variant": [

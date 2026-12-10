@@ -195,11 +195,7 @@
             speed_multiplier: f32
          if custom_name: anonymousNbt
          if minimum_attack_charge: f32
-         if damage_type:
-            hasHolder: bool
-            damageType: hasHolder ?
-               if true: ["registryEntryHolder", { "baseName": "damageTypeId", "otherwise": { "name": "data", "type": "DamageTypeData" } }]
-               if false: string
+         if damage_type: varint
          if item_name: anonymousNbt
          if item_model: string
          if lore: anonymousNbt[]varint
@@ -265,7 +261,7 @@
                threshold: f32
                base: f32
                factor: f32
-            bypassedBy?: string
+            bypassedBy?: IDSet
             blockSound?: ItemSoundHolder
             disableSound?: ItemSoundHolder
          if food: 
@@ -295,7 +291,7 @@
          if use_cooldown:
             seconds: f32
             cooldownGroup?: string
-         if damage_resistant: string
+         if damage_resistant: IDSet
          if tool:
             rules: []varint
                blocks: IDSet
@@ -409,23 +405,11 @@
             type: varint
             data: anonymousNbt
          if bucket_entity_data: anonymousNbt
-         if instrument:
-            hasHolder: bool
-            data: hasHolder ?
-               if true: ["registryEntryHolder", { "baseName": "instrumentId", "otherwise": { "name": "data", "type": "InstrumentData" } }]
-               if false: string
-         if provides_trim_material:
-            hasHolder: bool
-            material: hasHolder ?
-               if true: ["registryEntryHolder", { "baseName": "materialId", "otherwise": { "name": "data", "type": "ArmorTrimMaterial" } }]
-               if false: string
+         if instrument: ["registryEntryHolder", { "baseName": "instrumentId", "otherwise": { "name": "data", "type": "InstrumentData" } }]
+         if provides_trim_material: ["registryEntryHolder", { "baseName": "materialId", "otherwise": { "name": "data", "type": "ArmorTrimMaterial" } }]
          if ominous_bottle_amplifier: varint
-         if jukebox_playable:
-            hasHolder: bool
-            song: hasHolder ?
-               if true: ["registryEntryHolder", { "baseName": "songId", "otherwise": { "name": "data", "type": "JukeboxSongData" } }]
-               if false: string
-         if provides_banner_patterns: string
+         if jukebox_playable: ["registryEntryHolder", { "baseName": "songId", "otherwise": { "name": "data", "type": "JukeboxSongData" } }]
+         if provides_banner_patterns: IDSet
          if recipes: anonymousNbt
          if lodestone_tracker:
             # Specified if this lodestone points to a position; otherwise it spins randomly.
@@ -475,9 +459,9 @@
          if pig/sound_variant: varint
          if cow/variant: varint
          if cow/sound_variant: varint
-         if chicken/variant: ["registryEntryHolder", { "baseName": "variantId", "otherwise": { "name": "variantData", "type": "string" } }]
-         if chicken/sound_variant: ["registryEntryHolder", { "baseName": "variantId", "otherwise": { "name": "variantData", "type": "string" } }]
-         if zombie_nautilus/variant: ["registryEntryHolder", { "baseName": "variantId", "otherwise": { "name": "variantData", "type": "string" } }]
+         if chicken/variant: varint
+         if chicken/sound_variant: varint
+         if zombie_nautilus/variant: varint
          if frog/variant: varint
          if horse/variant: varint
          if painting/variant: ["registryEntryHolder", { "baseName": "variantId", "otherwise": { "name": "data", "type": "EntityMetadataPaintingVariant" } }]
