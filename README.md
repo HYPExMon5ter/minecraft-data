@@ -9,7 +9,7 @@ Language independent module providing minecraft data for minecraft clients, serv
 
 ## About this fork
 
-A fork of [PrismarineJS/minecraft-data](https://github.com/PrismarineJS/minecraft-data) that supplies the data for [this Mineflayer fork](https://github.com/HYPExMon5ter/mineflayer). As of 2026-12-10 the upstream release, 3.119.0, ends at Java 26.1. **The work is on the [`support/java-26.4`](https://github.com/HYPExMon5ter/minecraft-data/tree/support/java-26.4) branch**; `master` follows upstream's data.
+A fork of [PrismarineJS/minecraft-data](https://github.com/PrismarineJS/minecraft-data) that supplies the data for [this Mineflayer fork](https://github.com/HYPExMon5ter/mineflayer). It contains everything in upstream's `master` as of 2026-12-10, whose release, 3.119.0, ends at Java 26.1.
 
 **Added:** Java 26.2, 26.3 and 26.4. For 26.4, 2,017 payloads encoded by the vanilla server's own codecs decode and re-encode byte for byte.
 
@@ -23,6 +23,7 @@ A fork of [PrismarineJS/minecraft-data](https://github.com/PrismarineJS/minecraf
 | 1.21.1 - 26.3 | Entity attribute IDs |
 | 1.20.5 - 1.21.1 | Potion items and recipe packets decode; 1.20.5 enchantability categories |
 | 1.20.3 - 26.3 | Explosion, team, vibration and inventory packets as servers send them |
+| 26.1 - 26.3 | Goat horns, jukebox songs, trim materials, damage types and other item components |
 | 26.3 | Sound, particle and tool IDs, sign items and updates, serverbound packet table |
 | 1.8 | Dropped items are read from the metadata key the server uses |
 
