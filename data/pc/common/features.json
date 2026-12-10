@@ -469,6 +469,14 @@
     ]
   },
   {
+    "name": "explosionKnockbackSeparatePacket",
+    "description": "explosion knockback is sent via add_entity_motion instead of explosion packet",
+    "versions": [
+      "26.4",
+      "latest"
+    ]
+  },
+  {
     "name": "fireworkMetadataOptVarInt8",
     "description": "firework attached entity metadata is at index 8 and is optvarint",
     "versions": [
@@ -721,6 +729,14 @@
     ]
   },
   {
+    "name": "loginUsesX25519",
+    "description": "login uses X25519 + HKDF encryption, apply_options/options_applied, and deferred compression at login_acknowledged",
+    "versions": [
+      "26.4",
+      "latest"
+    ]
+  },
+  {
     "name": "mcDataHasEntityMetadata",
     "description": "Entity Metadata is defined in mcdata",
     "versions": [
@@ -869,6 +885,14 @@
     "versions": [
       "1.8",
       "1.12.2"
+    ]
+  },
+  {
+    "name": "playerActionHasCancelUseItem",
+    "description": "player_action inserts CANCEL_USE_ITEM at 7, shifting SWAP_OFFHAND to 8 and STAB to 9",
+    "versions": [
+      "26.4",
+      "latest"
     ]
   },
   {
