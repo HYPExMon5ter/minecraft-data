@@ -19,6 +19,7 @@
     "standard": "^17.1.2"
   },
   "devDependencies": {
+    "prismarine-nbt": "^2.8.0",
     "protodef": "^1.19.0",
     "protodef-yaml": "^1.5.0"
   }

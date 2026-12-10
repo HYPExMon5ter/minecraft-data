@@ -600,29 +600,6 @@
         }
       ]
     ],
-    "ItemV4NetIdVariant": [
-      "container",
-      [
-        {
-          "name": "type",
-          "type": [
-            "mapper",
-            {
-              "type": "varint",
-              "mappings": {
-                "0": "item_stack_net_id",
-                "1": "item_stack_request_id",
-                "2": "item_stack_legacy_request_id"
-              }
-            }
-          ]
-        },
-        {
-          "name": "id",
-          "type": "zigzag32"
-        }
-      ]
-    ],
     "ItemV4": [
       "container",
       [
@@ -643,13 +620,35 @@
           "type": "bool"
         },
         {
-          "name": "stack_id",
+          "anon": true,
           "type": [
             "switch",
             {
               "compareTo": "has_stack_id",
               "fields": {
-                "true": "ItemV4NetIdVariant"
+                "true": [
+                  "container",
+                  [
+                    {
+                      "name": "stack_id_type",
+                      "type": [
+                        "mapper",
+                        {
+                          "type": "varint",
+                          "mappings": {
+                            "0": "item_stack_net_id",
+                            "1": "item_stack_request_id",
+                            "2": "item_stack_legacy_request_id"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "stack_id",
+                      "type": "zigzag32"
+                    }
+                  ]
+                ]
               },
               "default": "void"
             }

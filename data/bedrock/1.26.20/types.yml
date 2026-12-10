@@ -156,20 +156,19 @@ Item:
             if /ShieldItemID: '["encapsulated", { "lengthType": "varint", "type": "ItemExtraDataWithBlockingTick" }]'
             default: '["encapsulated", { "lengthType": "varint", "type": "ItemExtraDataWithoutBlockingTick" }]'
 
-ItemV4NetIdVariant:
-   type: varint =>
-      0: item_stack_net_id
-      1: item_stack_request_id
-      2: item_stack_legacy_request_id
-   id: zigzag32
-
+# The fields have the names of `Item`'s, so that an item can be written as either of them.
 ItemV4:
    network_id: li16
    count: lu16
    metadata: varint
    has_stack_id: bool
-   stack_id: has_stack_id ?
-      if true: ItemV4NetIdVariant
+   _: has_stack_id ?
+      if true:
+         stack_id_type: varint =>
+            0: item_stack_net_id
+            1: item_stack_request_id
+            2: item_stack_legacy_request_id
+         stack_id: zigzag32
       default: void
    block_runtime_id: varint
    extra: network_id ?
