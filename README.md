@@ -7,6 +7,25 @@
 
 Language independent module providing minecraft data for minecraft clients, servers and libraries.
 
+## About this fork
+
+A fork of [PrismarineJS/minecraft-data](https://github.com/PrismarineJS/minecraft-data) that supplies the data for [this Mineflayer fork](https://github.com/HYPExMon5ter/mineflayer). As of 2026-12-10 the upstream release, 3.119.0, ends at Java 26.1. **The work is on the [`support/java-26.4`](https://github.com/HYPExMon5ter/minecraft-data/tree/support/java-26.4) branch**; `master` follows upstream's data.
+
+**Added:** Java 26.2, 26.3 and 26.4. For 26.4, 2,017 payloads encoded by the vanilla server's own codecs decode and re-encode byte for byte.
+
+**Fixed**, each checked against the vanilla server's code, reports or captured packets:
+
+| Versions | Fix |
+| --- | --- |
+| 1.20.5 - 26.3 | Ores and other tier-gated blocks use pickaxe speed: iron ore with a diamond pickaxe takes 600 ms, not 4550 ms |
+| 1.17 - 26.3 | Tool speeds from the vanilla block tags, such as a sword on a cobweb in 1.21.4 (400 ms, not 6000 ms) |
+| 1.8 - 1.18 | Block hardness and tools, such as mushroom blocks (1.8), fence gates (1.12) and copper blocks (1.18) |
+| 1.21.1 - 26.3 | Entity attribute IDs |
+| 1.20.5 - 1.21.1 | Potion items and recipe packets decode; 1.20.5 enchantability categories |
+| 1.20.3 - 26.3 | Explosion, team, vibration and inventory packets as servers send them |
+| 26.3 | Sound, particle and tool IDs, sign items and updates, serverbound packet table |
+| 1.8 | Dropped items are read from the metadata key the server uses |
+
 Supports
 * Minecraft PC version 0.30c (classic), 1.7.10, 1.8.8, 1.9 (15w40b, 1.9, 1.9.1-pre2, 1.9.2, 1.9.4),
 1.10 (16w20a, 1.10-pre1, 1.10, 1.10.1, 1.10.2), 1.11 (16w35a, 1.11, 1.11.2), 1.12 (17w15a, 17w18b, 1.12-pre4, 1.12, 1.12.1, 1.12.2), 1.13 (17w50a, 1.13, 1.13.1, 1.13.2-pre1, 1.13.2-pre2, 1.13.2), 1.14 (1.14, 1.14.1, 1.14.3, 1.14.4), 1.15 (1.15, 1.15.1, 1.15.2), 1.16 (20w13b, 20w14a, 1.16-rc1, 1.16, 1.16.1, 1.16.2, 1.16.3, 1.16.4, 1.16.5), 1.17, 1.17.1, 1.18 (1.18, 1.18.1, 1.18.2), 1.19 (1.19, 1.19.2, 1.19.3, 1.19.4), 1.20 (1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4, 1.20.5, 1.20.6), 1.21 (1.21, 1.21.1, 1.21.3), 1.21.8, 1.21.9, 1.21.10, 26.1
