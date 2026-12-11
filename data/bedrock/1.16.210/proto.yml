@@ -1256,10 +1256,82 @@ packet_spawn_experience_orb:
    position: vec3f
    count: zigzag32
 
+UpdateMapFlags: [ "bitflags", {
+   "type": "varint",
+   "flags": [
+      "void",
+      "texture",
+      "decoration",
+      "initialisation"
+   ]
+}]
+
+# An entity or a block on a map that the client tracks
+TrackedObject:
+   type: li32 =>
+      0: entity
+      1: block
+   entity_unique_id: type ?
+      if entity: zigzag64
+   block_position: type ?
+      if block: BlockCoordinates
+
+MapDecoration:
+   type: u8 =>
+   - marker_white
+   - marker_green
+   - marker_red
+   - marker_blue
+   - cross_white
+   - triangle_red
+   - square_white
+   - marker_sign
+   - marker_pink
+   - marker_orange
+   - marker_yellow
+   - marker_teal
+   - triangle_green
+   - small_square_white
+   - mansion
+   - monument
+   - no_draw
+   - village_desert
+   - village_plains
+   - village_savanna
+   - village_snowy
+   - village_taiga
+   - jungle_temple
+   - witch_hut
+   rotation: u8
+   x: u8
+   y: u8
+   label: string
+   color_abgr: varint
+
+# Updates the data of a map shown to the client; update_flags says which parts of it are sent
 packet_clientbound_map_item_data:
    !id: 0x43
    !bound: client
-   mapinfo: MapInfo
+   map_id: zigzag64
+   update_flags: UpdateMapFlags
+   dimension: u8
+   locked: bool
+   included_in: update_flags.initialisation ?
+      if true: zigzag64[]varint
+   scale: update_flags.initialisation || update_flags.decoration || update_flags.texture ?
+      if true: u8
+   tracked: update_flags.decoration ?
+      if true:
+         objects: TrackedObject[]varint
+         decorations: MapDecoration[]varint
+   texture: update_flags.texture ?
+      if true:
+         width: zigzag32
+         height: zigzag32
+         x_offset: zigzag32
+         y_offset: zigzag32
+         # The colour at x, y is the one at index $width * y + x
+         pixels: varint[]varint
 
 packet_map_info_request:
    !id: 0x44
